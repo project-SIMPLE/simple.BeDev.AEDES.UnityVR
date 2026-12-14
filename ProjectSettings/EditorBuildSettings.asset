@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/1.TeamWorkspace/Module2/Scene/Module_2_MainScene.unity
     guid: 35c87c2dd13eadf4ba7464dde81e7162
   - enabled: 1
+    path: Assets/1.TeamWorkspace/Module3_System/Scene/M3_MainScene.unity
+    guid: 474f454101c12314ab15f7c6a2d9ba8a
+  - enabled: 1
     path: Assets/1.TeamWorkspace/Module2/Scene/Tutorial_M2.unity
     guid: 09ca6f8027d54bc419ae98675c7c4d69
   - enabled: 1
@@ -68,6 +71,9 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Scenes by Simple/Menu/Startup Menu.unity
     guid: fba6476e9c9b14afe9a8c87e93375ad1
+  - enabled: 0
+    path: Assets/1.TeamWorkspace/Module3/Scenes/Module_3_MainScene.unity
+    guid: 040e1520071c948c698619f43ea0e298
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: bfa1182bd221b4ca89619141f66f1260, type: 2}
     Unity.XR.WindowsMR.Settings: {fileID: 11400000, guid: dc5a169419fa04987b057f65238cf3ba, type: 2}

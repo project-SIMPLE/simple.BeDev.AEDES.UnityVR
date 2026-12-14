@@ -55,6 +55,14 @@ public class GameManager : MonoBehaviour
     {
         questUI.SetActive(player.L_gripValue);
     }
+    /// <summary>
+    /// How long the time-out score card stays up before the run goes back to the module menu on its
+    /// own. A button press before then still goes to Module 1's start screen (see PlayerMain).
+    /// </summary>
+    const float ReturnToMenuDelay = 5f;
+
+    void ReturnToMenu() => AppFlow.ReturnToMenu();
+
     public void Settime()
     {
         time -= 1;
@@ -75,6 +83,7 @@ public class GameManager : MonoBehaviour
         {
             TimeOut();
             CancelInvoke("Settime");
+            Invoke(nameof(ReturnToMenu), ReturnToMenuDelay);
         }
         if(time<Maxtime*0.66f&&time>Maxtime*0.33f)
         {

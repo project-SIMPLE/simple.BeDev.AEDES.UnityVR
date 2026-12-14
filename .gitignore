@@ -93,3 +93,7 @@ crashlytics-build.properties
 *_DoNotShip
 
 **/CLAUDE.md
+
+# Unity writes crash-recovery copies of open scenes here; never commit them.
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
