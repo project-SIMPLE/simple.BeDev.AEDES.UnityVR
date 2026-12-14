@@ -1,7 +1,4 @@
-using NUnit.Framework;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class M3_Manager : MonoBehaviour
 {
@@ -34,13 +31,15 @@ public class M3_Manager : MonoBehaviour
         }
         else
         {
+            // Once only: this used to re-schedule EndGame every second after the clock ran out.
+            CancelInvoke("Set_Time");
             EndGame_UI.SetActive(true);
             Invoke("EndGame",5);
         }
     }
     public void EndGame()
     {
-        SceneManager.LoadScene(0);
+        AppFlow.ReturnToMenu();
     }
 
 }

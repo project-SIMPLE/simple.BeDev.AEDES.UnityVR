@@ -28,12 +28,12 @@ public static class AppFlow
     public const string Module1GameScene = "Assets/1.TeamWorkspace/Module1/Scene/Main Scene.unity";
     public const string Module2Scene = "Assets/1.TeamWorkspace/Module2/Scene/Module_2_MainScene.unity";
     /// <summary>
-    /// The team's Module 3 (branches Module-3-Demo / M3_Demo_BackUP): check villagers' symptoms and
-    /// send them to hospital or home. Not on main yet, so the menu hides its card until the scene is
-    /// in the build list. That branch also holds an unrelated scene with the same name,
-    /// Module3/Scenes/Module_3_Demo.unity, which is one more reason to load by path.
+    /// The team's Module 3 (Module3_System): check villagers' symptoms and send them to hospital or
+    /// home. M3_MainScene is the current one; Module3_System/Scene also still holds older takes on it
+    /// (Module_3_Demo, Module_3_2, M3_TestSystem), and Module3/Scenes/Module_3_Demo.unity is an
+    /// unrelated scene with the same name, which is one more reason to load by path.
     /// </summary>
-    public const string Module3Scene = "Assets/1.TeamWorkspace/Module3_System/Scene/Module_3_Demo.unity";
+    public const string Module3Scene = "Assets/1.TeamWorkspace/Module3_System/Scene/M3_MainScene.unity";
     public const string Module2TutorialScene = "Assets/1.TeamWorkspace/Module2/Scene/Tutorial_M2.unity";
     /// <summary>SIMPLE's GAMA connection screen. Only needed when the headset drives a simulation.</summary>
     public const string IpMenuScene = "Assets/Scenes/Scenes by Simple/Menu/IP Menu.unity";

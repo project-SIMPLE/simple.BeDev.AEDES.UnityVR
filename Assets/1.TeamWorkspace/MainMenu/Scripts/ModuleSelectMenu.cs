@@ -328,11 +328,8 @@ public class ModuleSelectMenu : MonoBehaviour
 
     /// <summary>
     /// A module that is not in the build list is hidden from a player build and drawn greyed out,
-    /// with the reason, in the editor and in development builds.
-    ///
-    /// Module 3 lives on its own branch: its entry is listed above so that the day that branch
-    /// merges it appears here on its own, but until then a class must not be shown a dead card
-    /// captioned with a Unity menu path.
+    /// with the reason, in the editor and in development builds: a class must not be shown a dead
+    /// card captioned with a Unity menu path.
     /// </summary>
     Texture2D Picture(string name)
     {

@@ -2,7 +2,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public class M2Manager : MonoBehaviour
 {
@@ -99,10 +98,6 @@ public class M2Manager : MonoBehaviour
     private readonly HashSet<Component> _openSites = new HashSet<Component>();
     private int _siteCount;
 
-    // Set just before RestartGame reloads the scene, so a retry drops straight back into play
-    // instead of making the player read the briefing again. Statics survive a scene load.
-    private static bool s_skipIntroOnLoad;
-
     private bool _started;
     private bool _ended;
 
@@ -182,9 +177,9 @@ public class M2Manager : MonoBehaviour
         Instance = this;
         isOver = 1;
 
-        // Deliberately NOT DontDestroyOnLoad: RestartGame reloads this scene, and a manager that
-        // survived the reload kept running a second timer and day/night cycle against the old
-        // scene's objects while the fresh one took over Instance.
+        // Deliberately NOT DontDestroyOnLoad: the scene is loaded afresh every time it is entered
+        // from the module menu, and a manager that survived a reload kept running a second timer
+        // and day/night cycle against the old scene's objects while the fresh one took over Instance.
 
         hud = GetComponent<Module2HUD>();
         _m_MusicSource = GetComponent<AudioSource>();
@@ -215,14 +210,11 @@ public class M2Manager : MonoBehaviour
 
         BuildConfirmActions();
 
-        bool skipIntro = s_skipIntroOnLoad;
-        s_skipIntroOnLoad = false;
-
         if (hud != null)
         {
             // The runtime HUD supersedes the labels baked into the player prefab.
             hud.HideLegacyLabels(socreText, timerText);
-            if (showIntro && !skipIntro)
+            if (showIntro)
             {
                 hud.ShowIntro();
                 _introShownAt = Time.time;
@@ -232,8 +224,8 @@ public class M2Manager : MonoBehaviour
         RefreshScoreText();
         PlayMusic();
 
-        // With no HUD to dismiss the intro, or on a retry, play starts at once.
-        if (hud == null || !showIntro || skipIntro) BeginRound();
+        // With no HUD to dismiss the intro, play starts at once.
+        if (hud == null || !showIntro) BeginRound();
     }
 
     private void OnDestroy()
@@ -708,16 +700,12 @@ public class M2Manager : MonoBehaviour
 
         if (_endShownAt >= 0f && Time.time - _endShownAt < endArmDelay) return;
 
+        // Like Modules 1 and 3, a finished round goes back to the module menu; playing again is
+        // one card away there. Loading the menu destroys this manager, so nothing needs resetting.
         if (RestartConfirmPressed())
         {
-            //int index = SceneManager.GetActiveScene().buildIndex;
-            //Debug.Log($"[M2] Restart pressed - reloading scene index {index}");
-            //s_skipIntroOnLoad = true;
-            // Reloading the scene rebuilds the manager and its references; no need to reset
-            // fields on an instance that is about to be destroyed.
-
-            //Go back to the main menu scene
-            SceneManager.LoadScene(0);
+            Debug.Log("[M2] Confirm pressed on the end screen - back to the module menu");
+            AppFlow.ReturnToMenu();
         }
     }
     #endregion

@@ -46,8 +46,6 @@ public static class ModuleSelectSceneBuilder
         AppFlow.Module1Scene,
         AppFlow.Module1GameScene,
         AppFlow.Module2Scene,
-        // Module 3 is not on main yet. UpdateBuildSettings skips paths that do not exist, so
-        // listing it is harmless now and correct the moment that branch lands.
         AppFlow.Module3Scene,
         AppFlow.Module2TutorialScene,
         // The IP Menu's buttons go on to Module 1's start screen, which is already listed.

@@ -7,7 +7,7 @@ intro.title		Clear the mosquito breeding sites
 intro.body		Mosquitoes breed in still water.\nFind it. Cover it. Tip it out.\n\n<color=#73D2FF>Follow the arrow.</color>
 intro.footer		Press A, trigger or grip to begin
 end.kicker		ROUND OVER
-end.footer		Press A, trigger or grip to play again
+end.footer		Press A, trigger or grip to return to the menu
 site.jar		Water jar
 site.container		Open container
 site.bowl		Water bowl

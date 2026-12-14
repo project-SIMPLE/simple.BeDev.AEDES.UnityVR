@@ -78,7 +78,7 @@ public static class Module2Text
 
     // Debrief
     public static string EndKicker => L("end.kicker", "ROUND OVER");
-    public static string EndFooter => L("end.footer", "Press A, trigger or grip to play again");
+    public static string EndFooter => L("end.footer", "Press A, trigger or grip to return to the menu");
 
     public static string EndTitle(M2Manager.RoundEndReason reason)
     {

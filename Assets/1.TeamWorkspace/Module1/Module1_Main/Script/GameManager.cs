@@ -3,7 +3,6 @@ using System.Data;
 using System.Drawing;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using WebSocketSharp;
 
 public class GameManager : MonoBehaviour
@@ -56,17 +55,17 @@ public class GameManager : MonoBehaviour
     {
         questUI.SetActive(player.L_gripValue);
     }
-    public void reload()
-    {
-        SceneManager.LoadScene(0);
-    }
+    /// <summary>
+    /// How long the time-out score card stays up before the run goes back to the module menu on its
+    /// own. A button press before then still goes to Module 1's start screen (see PlayerMain).
+    /// </summary>
+    const float ReturnToMenuDelay = 5f;
+
+    void ReturnToMenu() => AppFlow.ReturnToMenu();
+
     public void Settime()
     {
         time -= 1;
-        if (time <= 1)
-        {
-            Invoke("reload",5);
-        }
         if(SaveManager.instance!= null)
         {
             SaveManager.instance.a.time = time;
@@ -84,6 +83,7 @@ public class GameManager : MonoBehaviour
         {
             TimeOut();
             CancelInvoke("Settime");
+            Invoke(nameof(ReturnToMenu), ReturnToMenuDelay);
         }
         if(time<Maxtime*0.66f&&time>Maxtime*0.33f)
         {
